@@ -1,0 +1,9 @@
+SELECT ?codeCours ?nomCours ?nomProf ?prenomProf
+WHERE {
+  ?p a <http://example.org/campus-hms#Professeur> .
+  ?p <http://example.org/campus-hms#aNom> ?nomProf .
+  ?p <http://example.org/campus-hms#aPrenom> ?prenomProf .
+  ?p <http://example.org/campus-hms#enseigneCours> ?c .
+  ?c <http://example.org/campus-hms#aCodeCours> ?codeCours .
+  ?c <http://example.org/campus-hms#aNomCours> ?nomCours .
+}

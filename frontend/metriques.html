@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Métriques</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Métriques du système</h1>
+        
+
+        <div class="box">
+            <h2>Métriques globales</h2>
+            <ul>
+                <li>Nombre total de requêtes : {{ metriques.total_requetes }}</li>
+                <li>Requêtes réussies : {{ metriques.requetes_reussies }}</li>
+                <li>Requêtes échouées : {{ metriques.requetes_echouees }}</li>
+                <li>Taux de réussite : {{ metriques.taux_reussite }} %</li>
+                <li>Temps de réponse moyen : {{ metriques.temps_moyen }} ms</li>
+                <li>Temps minimum : {{ metriques.temps_min }} ms</li>
+                <li>Temps maximum : {{ metriques.temps_max }} ms</li>
+            </ul>
+        </div>
+
+        <div class="box">
+            <h2>Répartition par type de recherche</h2>
+            <ul>
+                <li>Cours : {{ metriques.requetes_par_type.cours }}</li>
+                <li>Étudiant : {{ metriques.requetes_par_type.etudiant }}</li>
+                <li>Professeur : {{ metriques.requetes_par_type.professeur }}</li>
+                <li>Spécialité : {{ metriques.requetes_par_type.specialite }}</li>
+            </ul>
+        </div>
+
+        <div class="retour">
+            <a href="/">Retour à l’accueil</a>
+        </div>
+    </div>
+</body>
+</html>

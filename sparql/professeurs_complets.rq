@@ -1,0 +1,9 @@
+SELECT ?nom ?prenom ?email ?codeSpec
+WHERE {
+  ?p a <http://example.org/campus-hms#Professeur> .
+  ?p <http://example.org/campus-hms#aNom> ?nom .
+  ?p <http://example.org/campus-hms#aPrenom> ?prenom .
+  ?p <http://example.org/campus-hms#aEmail> ?email .
+  ?p <http://example.org/campus-hms#appartientASpecialite> ?s .
+  ?s <http://example.org/campus-hms#aCodeSpecialite> ?codeSpec .
+}

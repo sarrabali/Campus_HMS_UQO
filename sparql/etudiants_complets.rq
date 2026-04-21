@@ -1,0 +1,9 @@
+SELECT ?codeEtudiant ?nom ?prenom ?email ?niveau
+WHERE {
+  ?e a <http://example.org/campus-hms#Etudiant> .
+  ?e <http://example.org/campus-hms#aCodeEtudiant> ?codeEtudiant .
+  ?e <http://example.org/campus-hms#aNom> ?nom .
+  ?e <http://example.org/campus-hms#aPrenom> ?prenom .
+  ?e <http://example.org/campus-hms#aEmail> ?email .
+  ?e <http://example.org/campus-hms#aNiveau> ?niveau .
+}

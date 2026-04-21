@@ -1,0 +1,233 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/sarah/ontologies/2026/3/untitled-ontology-22/"
+     xml:base="http://www.semanticweb.org/sarah/ontologies/2026/3/untitled-ontology-22/"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+    <owl:Ontology rdf:about="http://example.org/campus-hms"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://example.org/campus-hms#aInscription -->
+
+    <owl:ObjectProperty rdf:about="http://example.org/campus-hms#aInscription">
+        <rdfs:domain rdf:resource="http://example.org/campus-hms#Etudiant"/>
+        <rdfs:range rdf:resource="http://example.org/campus-hms#Inscription"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.org/campus-hms#appartientASpecialite -->
+
+    <owl:ObjectProperty rdf:about="http://example.org/campus-hms#appartientASpecialite">
+        <rdfs:domain rdf:resource="http://example.org/campus-hms#Personne"/>
+        <rdfs:range rdf:resource="http://example.org/campus-hms#Specialite"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.org/campus-hms#enseigneCours -->
+
+    <owl:ObjectProperty rdf:about="http://example.org/campus-hms#enseigneCours">
+        <rdfs:domain rdf:resource="http://example.org/campus-hms#Professeur"/>
+        <rdfs:range rdf:resource="http://example.org/campus-hms#Cours"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.org/campus-hms#inscritDansCours -->
+
+    <owl:ObjectProperty rdf:about="http://example.org/campus-hms#inscritDansCours">
+        <rdfs:domain rdf:resource="http://example.org/campus-hms#Inscription"/>
+        <rdfs:range rdf:resource="http://example.org/campus-hms#Cours"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://example.org/campus-hms#aCodeCours -->
+
+    <owl:DatatypeProperty rdf:about="http://example.org/campus-hms#aCodeCours">
+        <rdfs:domain rdf:resource="http://example.org/campus-hms#Cours"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/campus-hms#aCodeEtudiant -->
+
+    <owl:DatatypeProperty rdf:about="http://example.org/campus-hms#aCodeEtudiant">
+        <rdfs:domain rdf:resource="http://example.org/campus-hms#Etudiant"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/campus-hms#aCodeSpecialite -->
+
+    <owl:DatatypeProperty rdf:about="http://example.org/campus-hms#aCodeSpecialite">
+        <rdfs:domain rdf:resource="http://example.org/campus-hms#Specialite"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/campus-hms#aCredits -->
+
+    <owl:DatatypeProperty rdf:about="http://example.org/campus-hms#aCredits">
+        <rdfs:domain rdf:resource="http://example.org/campus-hms#Cours"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/campus-hms#aEmail -->
+
+    <owl:DatatypeProperty rdf:about="http://example.org/campus-hms#aEmail">
+        <rdfs:domain rdf:resource="http://example.org/campus-hms#Personne"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/campus-hms#aNiveau -->
+
+    <owl:DatatypeProperty rdf:about="http://example.org/campus-hms#aNiveau">
+        <rdfs:domain rdf:resource="http://example.org/campus-hms#Etudiant"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/campus-hms#aNom -->
+
+    <owl:DatatypeProperty rdf:about="http://example.org/campus-hms#aNom">
+        <rdfs:domain rdf:resource="http://example.org/campus-hms#Personne"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/campus-hms#aNomCours -->
+
+    <owl:DatatypeProperty rdf:about="http://example.org/campus-hms#aNomCours">
+        <rdfs:domain rdf:resource="http://example.org/campus-hms#Cours"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/campus-hms#aNomSpecialite -->
+
+    <owl:DatatypeProperty rdf:about="http://example.org/campus-hms#aNomSpecialite">
+        <rdfs:domain rdf:resource="http://example.org/campus-hms#Specialite"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/campus-hms#aNoteFinale -->
+
+    <owl:DatatypeProperty rdf:about="http://example.org/campus-hms#aNoteFinale">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topDataProperty"/>
+        <rdfs:domain rdf:resource="http://example.org/campus-hms#Inscription"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/campus-hms#aPrenom -->
+
+    <owl:DatatypeProperty rdf:about="http://example.org/campus-hms#aPrenom">
+        <rdfs:domain rdf:resource="http://example.org/campus-hms#Personne"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/campus-hms#aTrimestre -->
+
+    <owl:DatatypeProperty rdf:about="http://example.org/campus-hms#aTrimestre">
+        <rdfs:domain rdf:resource="http://example.org/campus-hms#Inscription"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://example.org/campus-hms#Cours -->
+
+    <owl:Class rdf:about="http://example.org/campus-hms#Cours"/>
+    
+
+
+    <!-- http://example.org/campus-hms#Etudiant -->
+
+    <owl:Class rdf:about="http://example.org/campus-hms#Etudiant">
+        <rdfs:subClassOf rdf:resource="http://example.org/campus-hms#Personne"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/campus-hms#Inscription -->
+
+    <owl:Class rdf:about="http://example.org/campus-hms#Inscription"/>
+    
+
+
+    <!-- http://example.org/campus-hms#Personne -->
+
+    <owl:Class rdf:about="http://example.org/campus-hms#Personne"/>
+    
+
+
+    <!-- http://example.org/campus-hms#Professeur -->
+
+    <owl:Class rdf:about="http://example.org/campus-hms#Professeur">
+        <rdfs:subClassOf rdf:resource="http://example.org/campus-hms#Personne"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/campus-hms#Specialite -->
+
+    <owl:Class rdf:about="http://example.org/campus-hms#Specialite"/>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+

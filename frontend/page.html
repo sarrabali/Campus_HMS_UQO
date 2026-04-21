@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus HMS UQO</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Campus HMS UQO</h1>
+        <p>Recherche sémantique des étudiants, professeurs, cours et spécialités.</p>
+
+        <form method="GET" action="/rechercher">
+            <label for="type">Type de recherche</label>
+            <select id="type" name="type">
+                <option value="">-- Choisir --</option>
+                <option value="etudiant" {% if type_recherche == "etudiant" %}selected{% endif %}>Étudiant</option>
+                <option value="professeur" {% if type_recherche == "professeur" %}selected{% endif %}>Professeur</option>
+                <option value="cours" {% if type_recherche == "cours" %}selected{% endif %}>Cours</option>
+                <option value="specialite" {% if type_recherche == "specialite" %}selected{% endif %}>Spécialité</option>
+            </select>
+
+            <label for="q">Valeur recherchée</label>
+            <input
+                type="text"
+                id="q"
+                name="q"
+                placeholder="Entrez un nom, un code ou une spécialité..."
+                value="{{ valeur_recherche }}"
+            >
+
+            <button type="submit">Rechercher</button>
+        </form>
+
+        {% if erreur %}
+            <div class="erreur">
+                <p>{{ erreur }}</p>
+            </div>
+        {% endif %}
+
+        <div class="resultat">
+            {% if resultat %}
+                <h2>{{ resultat.titre }}</h2>
+                <ul>
+                    {% for ligne in resultat.lignes %}
+                        <li>{{ ligne }}</li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <h2>Résultat</h2>
+                <p>Aucun résultat affiché pour le moment.</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

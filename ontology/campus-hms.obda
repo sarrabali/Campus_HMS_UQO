@@ -1,0 +1,255 @@
+[PrefixDeclaration]
+:		http://www.semanticweb.org/sarah/ontologies/2026/3/untitled-ontology-22/
+owl:		http://www.w3.org/2002/07/owl#
+rdf:		http://www.w3.org/1999/02/22-rdf-syntax-ns#
+xml:		http://www.w3.org/XML/1998/namespace
+xsd:		http://www.w3.org/2001/XMLSchema#
+rdfs:		http://www.w3.org/2000/01/rdf-schema#
+
+[MappingDeclaration] @collection [[
+mappingId	mapping_etudiant_type
+target		<http://example.org/campus-hms#etudiant/{id_etudiant}> a <http://example.org/campus-hms#Etudiant> . 
+source		SELECT  id_etudiant
+			FROM etudiant
+
+mappingId	mapping_etudiant_code
+target		<http://example.org/campus-hms#etudiant/{id_etudiant}> <http://example.org/campus-hms#aCodeEtudiant> {code_etudiant}^^xsd:string . 
+source		SELECT id_etudiant, code_etudiant
+			FROM etudiant
+
+mappingId	mapping_etudiant_nom
+target		<http://example.org/campus-hms#etudiant/{id_etudiant}> <http://example.org/campus-hms#aNom> {nom_etudiant}^^xsd:string . 
+source		SELECT id_etudiant, nom_etudiant
+			FROM etudiant
+
+mappingId	mapping_etudiant_prenom
+target		<http://example.org/campus-hms#etudiant/{id_etudiant}> <http://example.org/campus-hms#aPrenom> {prenom_etudiant}^^xsd:string . 
+source		SELECT id_etudiant, prenom_etudiant
+			FROM etudiant
+
+mappingId	mapping_etudiant_email
+target		<http://example.org/campus-hms#etudiant/{id_etudiant}> <http://example.org/campus-hms#aEmail> {email}^^xsd:string . 
+source		SELECT id_etudiant, email
+			FROM etudiant
+
+mappingId	mapping_etudiant_niveau
+target		<http://example.org/campus-hms#etudiant/{id_etudiant}> <http://example.org/campus-hms#aNiveau> {niveau}^^xsd:string . 
+source		SELECT id_etudiant, niveau
+			FROM etudiant
+
+mappingId	mapping_specialite_type
+target		<http://example.org/campus-hms#specialite/{id_specialite}> a <http://example.org/campus-hms#Specialite> . 
+source		SELECT id_specialite
+			FROM specialite
+
+mappingId	mapping_specialite_code
+target		<http://example.org/campus-hms#specialite/{id_specialite}> <http://example.org/campus-hms#aCodeSpecialite> {code_specialite}^^xsd:string . 
+source		SELECT id_specialite, code_specialite
+			FROM specialite
+
+mappingId	mapping_specialite_nom
+target		<http://example.org/campus-hms#specialite/{id_specialite}> <http://example.org/campus-hms#aNomSpecialite> {nom_specialite}^^xsd:string . 
+source		SELECT id_specialite, nom_specialite
+			FROM specialite
+
+mappingId	mapping_etudiant_specialite
+target		<http://example.org/campus-hms#etudiant/{id_etudiant}> <http://example.org/campus-hms#appartientASpecialite> <http://example.org/campus-hms#specialite/{id_specialite}> . 
+source		SELECT id_etudiant, id_specialite
+			FROM etudiant
+
+mappingId	mapping_professeur_type
+target		<http://example.org/campus-hms#professeur/{id_professeur}> a <http://example.org/campus-hms#Professeur> . 
+source		SELECT id_professeur
+			FROM professeur
+
+mappingId	mapping_professeur_nom
+target		<http://example.org/campus-hms#professeur/{id_professeur}> <http://example.org/campus-hms#aNom> {nom_professeur}^^xsd:string . 
+source		SELECT id_professeur, nom_professeur
+			FROM professeur
+
+mappingId	mapping_professeur_prenom
+target		<http://example.org/campus-hms#professeur/{id_professeur}> <http://example.org/campus-hms#aPrenom> {prenom_professeur}^^xsd:string . 
+source		SELECT id_professeur, prenom_professeur
+			FROM professeur
+
+mappingId	mapping_professeur_email
+target		<http://example.org/campus-hms#professeur/{id_professeur}> <http://example.org/campus-hms#aEmail> {email}^^xsd:string . 
+source		SELECT id_professeur, email
+			FROM professeur
+
+mappingId	mapping_professeur_specialite
+target		<http://example.org/campus-hms#professeur/{id_professeur}> <http://example.org/campus-hms#appartientASpecialite> <http://example.org/campus-hms#specialite/{id_specialite}> . 
+source		SELECT id_professeur, id_specialite
+			FROM professeur
+
+mappingId	mapping_cours_type
+target		<http://example.org/campus-hms#cours/{id_cours}> a <http://example.org/campus-hms#Cours> . 
+source		SELECT id_cours
+			FROM cours
+
+mappingId	mapping_cours_code
+target		<http://example.org/campus-hms#cours/{id_cours}> <http://example.org/campus-hms#aCodeCours> {code_cours}^^xsd:string . 
+source		SELECT id_cours, code_cours
+			FROM cours
+
+mappingId	mapping_cours_nom
+target		<http://example.org/campus-hms#cours/{id_cours}> <http://example.org/campus-hms#aNomCours> {nom_cours}^^xsd:string . 
+source		SELECT id_cours, nom_cours
+			FROM cours
+
+mappingId	mapping_cours_credits
+target		<http://example.org/campus-hms#cours/{id_cours}> <http://example.org/campus-hms#aCredits> {credits}^^xsd:integer . 
+source		SELECT id_cours, credits
+			FROM cours
+
+mappingId	mapping_professeur_cours
+target		<http://example.org/campus-hms#professeur/{id_professeur}> <http://example.org/campus-hms#enseigneCours> <http://example.org/campus-hms#cours/{id_cours}> . 
+source		SELECT id_professeur, id_cours
+			FROM cours
+
+mappingId	mapping_inscription_type
+target		<http://example.org/campus-hms#inscription/{id_inscription}> a <http://example.org/campus-hms#Inscription> . 
+source		SELECT id_inscription
+			FROM inscription
+
+mappingId	mapping_etudiant_inscription
+target		<http://example.org/campus-hms#etudiant/{id_etudiant}> <http://example.org/campus-hms#aInscription> <http://example.org/campus-hms#inscription/{id_inscription}> . 
+source		SELECT id_etudiant, id_inscription
+			FROM inscription
+
+mappingId	mapping_inscription_cours
+target		<http://example.org/campus-hms#inscription/{id_inscription}> <http://example.org/campus-hms#inscritDansCours> <http://example.org/campus-hms#cours/{id_cours}> . 
+source		SELECT id_inscription, id_cours
+			FROM inscription
+
+mappingId	mapping_etudiant_type(0)
+target		<http://example.org/campus-hms#etudiant/{id_etudiant}> a <http://example.org/campus-hms#Etudiant> . 
+source		SELECT  id_etudiant
+			FROM etudiant
+
+mappingId	mapping_etudiant_type(1)
+target		<http://example.org/campus-hms#etudiant/{id_etudiant}> a <http://example.org/campus-hms#Etudiant> . 
+source		SELECT  id_etudiant
+			FROM etudiant
+
+mappingId	mapping_etudiant_code(0)
+target		<http://example.org/campus-hms#etudiant/{id_etudiant}> <http://example.org/campus-hms#aCodeEtudiant> {code_etudiant}^^xsd:string . 
+source		SELECT id_etudiant, code_etudiant
+			FROM etudiant
+
+mappingId	mapping_etudiant_nom(0)
+target		<http://example.org/campus-hms#etudiant/{id_etudiant}> <http://example.org/campus-hms#aNom> {nom_etudiant}^^xsd:string . 
+source		SELECT id_etudiant, nom_etudiant
+			FROM etudiant
+
+mappingId	mapping_etudiant_prenom(0)
+target		<http://example.org/campus-hms#etudiant/{id_etudiant}> <http://example.org/campus-hms#aPrenom> {prenom_etudiant}^^xsd:string . 
+source		SELECT id_etudiant, prenom_etudiant
+			FROM etudiant
+
+mappingId	mapping_etudiant_email(0)
+target		<http://example.org/campus-hms#etudiant/{id_etudiant}> <http://example.org/campus-hms#aEmail> {email}^^xsd:string . 
+source		SELECT id_etudiant, email
+			FROM etudiant
+
+mappingId	mapping_etudiant_niveau(0)
+target		<http://example.org/campus-hms#etudiant/{id_etudiant}> <http://example.org/campus-hms#aNiveau> {niveau}^^xsd:string . 
+source		SELECT id_etudiant, niveau
+			FROM etudiant
+
+mappingId	mapping_specialite_type(0)
+target		<http://example.org/campus-hms#specialite/{id_specialite}> a <http://example.org/campus-hms#Specialite> . 
+source		SELECT id_specialite
+			FROM specialite
+
+mappingId	mapping_specialite_code(0)
+target		<http://example.org/campus-hms#specialite/{id_specialite}> <http://example.org/campus-hms#aCodeSpecialite> {code_specialite}^^xsd:string . 
+source		SELECT id_specialite, code_specialite
+			FROM specialite
+
+mappingId	mapping_specialite_nom(0)
+target		<http://example.org/campus-hms#specialite/{id_specialite}> <http://example.org/campus-hms#aNomSpecialite> {nom_specialite}^^xsd:string . 
+source		SELECT id_specialite, nom_specialite
+			FROM specialite
+
+mappingId	mapping_etudiant_specialite(0)
+target		<http://example.org/campus-hms#etudiant/{id_etudiant}> <http://example.org/campus-hms#appartientASpecialite> <http://example.org/campus-hms#specialite/{id_specialite}> . 
+source		SELECT id_etudiant, id_specialite
+			FROM etudiant
+
+mappingId	mapping_professeur_type(0)
+target		<http://example.org/campus-hms#professeur/{id_professeur}> a <http://example.org/campus-hms#Professeur> . 
+source		SELECT id_professeur
+			FROM professeur
+
+mappingId	mapping_professeur_nom(0)
+target		<http://example.org/campus-hms#professeur/{id_professeur}> <http://example.org/campus-hms#aNom> {nom_professeur}^^xsd:string . 
+source		SELECT id_professeur, nom_professeur
+			FROM professeur
+
+mappingId	mapping_professeur_prenom(0)
+target		<http://example.org/campus-hms#professeur/{id_professeur}> <http://example.org/campus-hms#aPrenom> {prenom_professeur}^^xsd:string . 
+source		SELECT id_professeur, prenom_professeur
+			FROM professeur
+
+mappingId	mapping_professeur_email(0)
+target		<http://example.org/campus-hms#professeur/{id_professeur}> <http://example.org/campus-hms#aEmail> {email}^^xsd:string . 
+source		SELECT id_professeur, email
+			FROM professeur
+
+mappingId	mapping_professeur_specialite(0)
+target		<http://example.org/campus-hms#professeur/{id_professeur}> <http://example.org/campus-hms#appartientASpecialite> <http://example.org/campus-hms#specialite/{id_specialite}> . 
+source		SELECT id_professeur, id_specialite
+			FROM professeur
+
+mappingId	mapping_cours_type(0)
+target		<http://example.org/campus-hms#cours/{id_cours}> a <http://example.org/campus-hms#Cours> . 
+source		SELECT id_cours
+			FROM cours
+
+mappingId	mapping_cours_code(0)
+target		<http://example.org/campus-hms#cours/{id_cours}> <http://example.org/campus-hms#aCodeCours> {code_cours}^^xsd:string . 
+source		SELECT id_cours, code_cours
+			FROM cours
+
+mappingId	mapping_cours_nom(0)
+target		<http://example.org/campus-hms#cours/{id_cours}> <http://example.org/campus-hms#aNomCours> {nom_cours}^^xsd:string . 
+source		SELECT id_cours, nom_cours
+			FROM cours
+
+mappingId	mapping_cours_credits(0)
+target		<http://example.org/campus-hms#cours/{id_cours}> <http://example.org/campus-hms#aCredits> {credits}^^xsd:integer . 
+source		SELECT id_cours, credits
+			FROM cours
+
+mappingId	mapping_professeur_cours(0)
+target		<http://example.org/campus-hms#professeur/{id_professeur}> <http://example.org/campus-hms#enseigneCours> <http://example.org/campus-hms#cours/{id_cours}> . 
+source		SELECT id_professeur, id_cours
+			FROM cours
+
+mappingId	mapping_inscription_type(0)
+target		<http://example.org/campus-hms#inscription/{id_inscription}> a <http://example.org/campus-hms#Inscription> . 
+source		SELECT id_inscription
+			FROM inscription
+
+mappingId	mapping_etudiant_inscription(0)
+target		<http://example.org/campus-hms#etudiant/{id_etudiant}> <http://example.org/campus-hms#aInscription> <http://example.org/campus-hms#inscription/{id_inscription}> . 
+source		SELECT id_etudiant, id_inscription
+			FROM inscription
+
+mappingId	mapping_inscription_cours(0)
+target		<http://example.org/campus-hms#inscription/{id_inscription}> <http://example.org/campus-hms#inscritDansCours> <http://example.org/campus-hms#cours/{id_cours}> . 
+source		SELECT id_inscription, id_cours
+			FROM inscription
+
+mappingId	mapping_etudiant_type(0)(0)
+target		<http://example.org/campus-hms#etudiant/{id_etudiant}> a <http://example.org/campus-hms#Etudiant> . 
+source		SELECT  id_etudiant
+			FROM etudiant
+
+mappingId	mapping_inscription_note_finale
+target		<http://example.org/campus-hms#inscription/{id_inscription}> <http://example.org/campus-hms#aNoteFinale> {note_finale} . 
+source		SELECT id_inscription, note_finale
+			FROM inscription
+]]
+
